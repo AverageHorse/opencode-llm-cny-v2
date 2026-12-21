@@ -184,7 +184,7 @@ export function parseCopilotUserResponse(body: string): CopilotUsageResult {
       quota: { plan, sku, ...resolveDisplayPlan(plan, sku), quotaSnapshots: snapshots, resetDate },
     }
   } catch {
-    return { ok: false, message: "响应格式解析失败" }
+    return { ok: false, message: "Failed to parse response" }
   }
 }
 
@@ -204,7 +204,7 @@ export async function fetchCopilotUsage(stateDir: string, options: CopilotUsageO
       enterpriseUrl: seed.enterpriseUrl,
     }
     : await readCopilotOAuth(stateDir)
-  if (!cred) return { ok: false, message: "未找到 GitHub Copilot OAuth 凭证" }
+  if (!cred) return { ok: false, message: "GitHub Copilot OAuth credentials not found" }
 
   const baseUrl = buildApiBaseUrl(cred.enterpriseUrl)
   const token = cred.refresh || cred.access
@@ -220,11 +220,11 @@ export async function fetchCopilotUsage(stateDir: string, options: CopilotUsageO
     const response = await fetch(`${baseUrl}/copilot_internal/user`, { headers })
 
     if (response.status === 401 || response.status === 403) {
-      return { ok: false, message: "认证失败或无权限访问 Copilot 额度" }
+      return { ok: false, message: "Authentication failed or no access to Copilot quotas" }
     }
 
     if (response.status === 404) {
-      return { ok: false, message: "Copilot 额度接口不可用（可能非 Copilot 用户）" }
+      return { ok: false, message: "Copilot quota API unavailable (not a Copilot subscriber?)" }
     }
 
     if (!response.ok) {

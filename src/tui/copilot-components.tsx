@@ -16,7 +16,7 @@ export function CopilotQuotaPanel(props: {
   theme: Theme
   state: CopilotState
 }) {
-const quotaPlanLabel = (): string => {
+  const quotaPlanLabel = (): string => {
     if (props.state.status !== "ready") return ""
     const { displayPlan, displaySku } = resolveDisplayPlan(props.state.quota.plan, props.state.quota.sku)
     if (displaySku && displayPlan && displaySku !== displayPlan) return `${displaySku} / ${displayPlan}`
@@ -27,7 +27,7 @@ const quotaPlanLabel = (): string => {
     <box gap={1}>
       <box flexDirection="row" justifyContent="space-between">
         <text fg={props.theme.textMuted}>
-          Copilot 额度
+          Copilot quotas
           <Show when={quotaPlanLabel()}>
             <span> ({quotaPlanLabel()})</span>
           </Show>
@@ -35,18 +35,18 @@ const quotaPlanLabel = (): string => {
       </box>
       <Switch>
         <Match when={props.state.status === "no-auth"}>
-          <text fg={props.theme.textMuted}>非 OAuth 登录，无法查询额度</text>
+          <text fg={props.theme.textMuted}>Not signed in via OAuth - quotas unavailable</text>
         </Match>
         <Match when={props.state.status === "idle" || props.state.status === "loading"}>
-          <text fg={props.theme.textMuted}>正在查询额度...</text>
+          <text fg={props.theme.textMuted}>Loading quotas...</text>
         </Match>
         <Match when={props.state.status === "error"}>
           <text fg={props.theme.error} wrapMode="word">
-            {props.state.status === "error" ? props.state.message : "查询失败"}
+            {props.state.status === "error" ? props.state.message : "Request failed"}
           </text>
         </Match>
         <Match when={props.state.status === "ready" && Object.keys(props.state.quota.quotaSnapshots).length === 0}>
-          <text fg={props.theme.textMuted}>暂无限额数据（可能为无限额度）</text>
+          <text fg={props.theme.textMuted}>No quota data (possibly unlimited)</text>
         </Match>
         <Match when={props.state.status === "ready"}>
           <QuotaDetail
@@ -71,7 +71,7 @@ function QuotaDetail(props: { theme: Theme; quota: CopilotQuota }) {
         }}
       </For>
       <Show when={props.quota.resetDate}>
-        <text fg={props.theme.textMuted}>重置: {formatResetDate(props.quota.resetDate)}</text>
+        <text fg={props.theme.textMuted}>Resets: {formatResetDate(props.quota.resetDate)}</text>
       </Show>
     </box>
   )
@@ -137,12 +137,12 @@ function ProgressBar(props: { percent: number; theme: Theme }) {
 
 function formatSnapshotLabel(key: string): string {
   const labels: Record<string, string> = {
-    "chat-requests": "对话",
-    "code-completions": "补全",
-    "premium-chat-requests": "高级对话",
-    chat: "对话",
-    completions: "补全",
-    premium_interactions: "高级对话",
+    "chat-requests": "Chat",
+    "code-completions": "Completions",
+    "premium-chat-requests": "Premium chat",
+    chat: "Chat",
+    completions: "Completions",
+    premium_interactions: "Premium chat",
   }
   return labels[key] ?? key
 }

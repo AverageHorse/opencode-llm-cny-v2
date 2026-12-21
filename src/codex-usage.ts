@@ -184,7 +184,7 @@ function parseUsageResponse(body: string): CodexUsageResult {
     const secondary = parseWindowLimit(rateLimit?.secondary_window)
     return { ok: true, usage: { planType, primary, secondary } }
   } catch {
-    return { ok: false, message: "响应格式解析失败" }
+    return { ok: false, message: "Failed to parse response" }
   }
 }
 
@@ -206,7 +206,7 @@ export async function fetchCodexUsage(stateDir: string, options: CodexUsageOptio
       accountId: seed.accountId,
     }
     : await readCodexOAuth(stateDir)
-  if (!cred) return { ok: false, message: "未找到 OpenAI OAuth 凭证" }
+  if (!cred) return { ok: false, message: "OpenAI OAuth credentials not found" }
 
   let accessToken = cred.access
   let refreshed = false

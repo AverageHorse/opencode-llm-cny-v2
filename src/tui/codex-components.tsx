@@ -18,10 +18,10 @@ function formatResetTime(unixSeconds: number): string {
     date.getMonth() === now.getMonth() &&
     date.getDate() === now.getDate()
   if (isToday) {
-    return date.toLocaleTimeString("zh-CN", { hour12: false, hour: "2-digit", minute: "2-digit" })
+    return date.toLocaleTimeString("en-US", { hour12: false, hour: "2-digit", minute: "2-digit" })
   }
-  return date.toLocaleString("zh-CN", {
-    month: "numeric",
+  return date.toLocaleString("en-US", {
+    month: "short",
     day: "numeric",
     hour: "2-digit",
     minute: "2-digit",
@@ -69,10 +69,10 @@ function LimitRow(props: { limit: WindowLimit; theme: Theme }) {
 export function CodexUsagePanel(props: {
   theme: Theme
   state:
-  | { status: "idle" | "loading" }
-  | { status: "ready"; usage: CodexUsage }
-  | { status: "error"; message: string }
-  | { status: "no-auth" }
+    | { status: "idle" | "loading" }
+    | { status: "ready"; usage: CodexUsage }
+    | { status: "error"; message: string }
+    | { status: "no-auth" }
 }) {
   const planLabel = (): string => {
     if (props.state.status !== "ready") return ""
@@ -95,7 +95,7 @@ export function CodexUsagePanel(props: {
     <box gap={1}>
       <box flexDirection="row" justifyContent="space-between">
         <text fg={props.theme.textMuted}>
-          Codex 限额
+          Codex limits
           <Show when={planLabel()}>
             <span> ({planLabel()})</span>
           </Show>
@@ -103,20 +103,20 @@ export function CodexUsagePanel(props: {
       </box>
       <Switch>
         <Match when={props.state.status === "no-auth"}>
-          <text fg={props.theme.textMuted}>非 OAuth 登录，无需关注限额</text>
+          <text fg={props.theme.textMuted}>Not signed in via OAuth - limits not tracked</text>
         </Match>
         <Match when={props.state.status === "idle" || props.state.status === "loading"}>
-          <text fg={props.theme.textMuted}>正在查询限额...</text>
+          <text fg={props.theme.textMuted}>Loading limits...</text>
         </Match>
         <Match when={props.state.status === "error"}>
           <text fg={props.theme.error} wrapMode="word">
-            {props.state.status === "error" ? props.state.message : "查询失败"}
+            {props.state.status === "error" ? props.state.message : "Request failed"}
           </text>
         </Match>
         <Match when={props.state.status === "ready"}>
           <Show
             when={props.state.status === "ready" && (props.state.usage.primary || props.state.usage.secondary)}
-            fallback={<text fg={props.theme.textMuted}>暂无限额数据</text>}
+            fallback={<text fg={props.theme.textMuted}>No limit data</text>}
           >
             <Show when={props.state.status === "ready" && props.state.usage.primary}>
               {(primary) => <LimitRow limit={primary()} theme={props.theme} />}

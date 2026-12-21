@@ -3,12 +3,12 @@ import { resolveDisplayPlan } from "../copilot-usage.js"
 
 const QUOTA_LABELS: Record<string, string> = {
   "chat-requests": "Chat",
-  "code-completions": "补全",
-  "premium-chat-requests": "高级对话",
+  "code-completions": "Completions",
+  "premium-chat-requests": "Premium chat",
   chat: "Chat",
-  completions: "补全",
-  premium_interactions: "高级对话",
-  premium_models: "高级模型",
+  completions: "Completions",
+  premium_interactions: "Premium chat",
+  premium_models: "Premium models",
 }
 
 const QUOTA_ORDER = ["chat", "chat-requests", "completions", "code-completions", "premium_interactions", "premium-chat-requests", "premium_models"]
@@ -25,7 +25,7 @@ export function quotaOrder(keys: string[]): string[] {
 
 export function formatSnapshot(snapshot: QuotaSnapshot): string {
   if (snapshot.unlimited || snapshot.entitlement === -1 || (snapshot.entitlement === 0 && snapshot.unlimited)) {
-    return "无限"
+    return "Unlimited"
   }
   if (snapshot.entitlement === 0 && !snapshot.unlimited) {
     return "0"
@@ -45,10 +45,10 @@ export function formatResetDate(resetDate: string | null): string {
       date.getDate() === now.getDate()
     if (isNaN(date.getTime())) return ""
     if (isToday) {
-      return date.toLocaleTimeString("zh-CN", { hour12: false, hour: "2-digit", minute: "2-digit" })
+      return date.toLocaleTimeString("en-US", { hour12: false, hour: "2-digit", minute: "2-digit" })
     }
-    return date.toLocaleString("zh-CN", {
-      month: "numeric",
+    return date.toLocaleString("en-US", {
+      month: "short",
       day: "numeric",
       hour: "2-digit",
       minute: "2-digit",

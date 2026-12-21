@@ -24,7 +24,7 @@ export function Header(props: { theme: Theme; canRefresh: boolean; onRefresh: ()
           onMouseOut={() => setHovered(false)}
           onMouseDown={props.onRefresh}
         >
-          {" 刷新 "}
+          {" Refresh "}
         </text>
       </Show>
     </box>
@@ -38,17 +38,17 @@ export function Summary(props: { theme: Theme; summary: SessionCostSummary; titl
 
   return (
     <box gap={1}>
-      <MetricRow theme={props.theme} label="费用" value={formatMoney(props.summary.costCny)} strong />
-      <MetricRow theme={props.theme} label="调用" value={`${props.summary.turns} 次`} />
+      <MetricRow theme={props.theme} label="Cost" value={formatMoney(props.summary.costCny)} strong />
+      <MetricRow theme={props.theme} label="Requests" value={`${props.summary.turns} req.`} />
       <text fg={props.theme.textMuted}>
-        输入 {formatTokens(props.summary.cacheMissInputTokens)} · 缓存 {formatTokens(props.summary.cacheHitInputTokens)}
+        Input {formatTokens(props.summary.cacheMissInputTokens)} · Cache {formatTokens(props.summary.cacheHitInputTokens)}
       </text>
       <text fg={props.theme.textMuted}>
-        输出 {formatTokens(props.summary.outputTokens)} · 推理 {formatTokens(props.summary.reasoningTokens)}
+        Output {formatTokens(props.summary.outputTokens)} · Reasoning {formatTokens(props.summary.reasoningTokens)}
       </text>
       <Show when={hasAnthropicCacheWrite()}>
         <text fg={props.theme.textMuted}>
-          若 Claude 用 1h 缓存写入: +{formatMoney(cacheWrite1hTotal())}（未计入总费用）
+          Claude 1h cache write: +{formatMoney(cacheWrite1hTotal())} (not included in total)
         </text>
       </Show>
       <For each={props.summary.models}>
@@ -57,7 +57,7 @@ export function Summary(props: { theme: Theme; summary: SessionCostSummary; titl
             <MetricRow
               theme={props.theme}
               label={`${item.providerLabel} ${item.modelLabel}`}
-              value={`${item.turns} 次 · ${formatMoney(item.costCny)}`}
+              value={`${item.turns} req. · ${formatMoney(item.costCny)}`}
             />
             <For each={item.warnings}>
               {(warning) => (
@@ -77,8 +77,8 @@ export function ActivationPrompt(props: { theme: Theme }) {
   return (
     <box gap={1}>
       <text fg={props.theme.textMuted} wrapMode="word">
-        使用 DeepSeek、moonshot China、Xiaomi MiMo、ZhipuAI、Alibaba Cloud、xAI、Anthropic、OpenAI API Key 或 GitHub Copilot OAuth
-        模型返回一次消息后激活
+        Activates after a reply from DeepSeek, moonshot China, Xiaomi MiMo, ZhipuAI, Alibaba Cloud, xAI, Anthropic,
+        OpenAI API Key or GitHub Copilot OAuth.
       </text>
     </box>
   )
@@ -87,8 +87,8 @@ export function ActivationPrompt(props: { theme: Theme }) {
 export function EmptyUsage(props: { theme: Theme }) {
   return (
     <box gap={1}>
-      <MetricRow theme={props.theme} label="费用" value="¥0.0000" strong />
-      <text fg={props.theme.textMuted}>本会话暂无已支持模型用量</text>
+      <MetricRow theme={props.theme} label="Cost" value="¥0.0000" strong />
+      <text fg={props.theme.textMuted}>No supported model usage in this session yet</text>
     </box>
   )
 }
@@ -103,26 +103,26 @@ export function ProviderBalance(props: {
 
   return (
     <box gap={1}>
-      <text fg={props.theme.textMuted}>余额 · {props.provider.label}</text>
+      <text fg={props.theme.textMuted}>Balance · {props.provider.label}</text>
       <Switch>
         <Match when={props.state.status === "idle" || props.state.status === "loading"}>
-          <text fg={props.theme.textMuted}>正在读取余额...</text>
+          <text fg={props.theme.textMuted}>Loading balance...</text>
         </Match>
         <Match when={props.state.status === "missing"}>
           <text fg={props.theme.warning} wrapMode="word">
-            未找到 {props.provider.label} API Key
+            API Key not found: {props.provider.label}
           </text>
         </Match>
         <Match when={props.state.status === "error"}>
           <text fg={props.theme.error} wrapMode="word">
-            {(props.state.status === "error" && props.state.message) || "余额读取失败"}
+            {(props.state.status === "error" && props.state.message) || "Failed to load balance"}
           </text>
         </Match>
         <Match when={props.state.status === "ready"}>
           <box gap={1}>
             <MetricRow
               theme={props.theme}
-              label={props.state.status === "ready" && props.state.balance.isAvailable ? "可用" : "不可用"}
+              label={props.state.status === "ready" && props.state.balance.isAvailable ? "Available" : "Unavailable"}
               value={`${props.state.status === "ready" ? props.state.balance.currency : "CNY"} ${props.state.status === "ready" ? props.state.balance.totalBalance : "0"
                 }`}
               color={tone()}
@@ -135,10 +135,10 @@ export function ProviderBalance(props: {
             </Show>
             <Show when={amount() !== undefined && amount()! <= 3}>
               <text fg={tone()} wrapMode="word">
-                余额偏低，建议去 {props.provider.label} 控制台充值
+                Low balance - top up in the {props.provider.label} console
               </text>
             </Show>
-            <text fg={props.theme.textMuted}>余额可能有5分钟延迟，可以手动点击刷新二字</text>
+            <text fg={props.theme.textMuted}>Balance may lag up to 5 min - use Refresh to update</text>
             <text fg={props.theme.textMuted}>
               {props.state.status === "ready" ? formatTime(props.state.updatedAt) : ""}
             </text>

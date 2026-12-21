@@ -21,23 +21,23 @@ type FetchLike = (input: string, init?: { signal?: AbortSignal }) => Promise<{
 
 export async function fetchUsdCnyRate(signal?: AbortSignal, fetchFn: FetchLike = fetch): Promise<ExchangeRateResult> {
   const response = await fetchFn(USD_CNY_RATE_URL, { signal })
-  if (!response.ok) return { ok: false, message: `汇率接口 HTTP ${response.status}` }
+  if (!response.ok) return { ok: false, message: `Exchange rate API returned HTTP ${response.status}` }
   return parseUsdCnyRate(await response.text())
 }
 
 export function parseUsdCnyRate(input: unknown): ExchangeRateResult {
   const data = normalizeRatePayload(input)
   const item = Array.isArray(data) ? data[0] : data
-  if (!isRecord(item)) return { ok: false, message: "汇率接口格式未知" }
+  if (!isRecord(item)) return { ok: false, message: "Unknown exchange rate API format" }
 
   const code = readNumber(item.code)
-  if (code !== undefined && code !== 200) return { ok: false, message: `汇率接口返回 code ${code}` }
+  if (code !== undefined && code !== 200) return { ok: false, message: `Exchange rate API returned code ${code}` }
   if (readString(item.from) !== "USD" || readString(item.to) !== "CNY") {
-    return { ok: false, message: "汇率接口不是 USD/CNY" }
+    return { ok: false, message: "Exchange rate API response is not USD/CNY" }
   }
 
   const rate = readNumber(item.rate) ?? readNumber(item.result)
-  if (rate === undefined || rate <= 0) return { ok: false, message: "汇率接口缺少有效 rate" }
+  if (rate === undefined || rate <= 0) return { ok: false, message: "Exchange rate API response has no valid rate" }
 
   return {
     ok: true,

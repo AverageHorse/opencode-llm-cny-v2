@@ -160,11 +160,11 @@ function normalizeDeepseekBalance(balance: DeepseekBalance): DisplayBalance {
     details: item
       ? [
         {
-          label: "赠",
+          label: "Bonus",
           value: item.grantedBalance,
         },
         {
-          label: "充",
+          label: "Top-up",
           value: item.toppedUpBalance,
         },
       ]
@@ -180,11 +180,11 @@ function normalizeMoonshotBalance(balance: MoonshotBalance): DisplayBalance {
     amount: balance.availableBalance,
     details: [
       {
-        label: "券",
+        label: "Voucher",
         value: balance.voucherBalance.toFixed(5),
       },
       {
-        label: "现",
+        label: "Cash",
         value: balance.cashBalance.toFixed(5),
       },
     ],
@@ -216,7 +216,7 @@ function numberFromBalance(value: string | undefined) {
   return amount
 }
 
-const BALANCE_PARSE_ERROR = "余额接口返回格式不符合预期"
+const BALANCE_PARSE_ERROR = "Unexpected balance API response format"
 
 async function fetchBalanceJson(
   url: string,
@@ -235,7 +235,7 @@ async function fetchBalanceJson(
   if (!response.ok) {
     return {
       ok: false,
-      message: `余额接口返回 HTTP ${response.status}`,
+      message: `Balance API returned HTTP ${response.status}`,
     }
   }
 

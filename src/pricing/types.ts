@@ -114,7 +114,7 @@ type TrackedProviderEntry = {
   env: readonly string[]
   balance: boolean
 }
-//必须与 https://models.dev/api.json 严格对应，包括空格等细节，以确保正确匹配模型和价格
+// Must match https://models.dev/api.json exactly (including whitespace) so models and prices resolve correctly.
 
 export const TRACKED_PROVIDERS = [
   {

@@ -273,7 +273,7 @@ test("按 Alibaba China Qwen 人民币价格统计并给出模型提示", () => 
     cacheMissInput: 6,
     output: 18,
     discounted: true,
-    warnings: ["qwen3.7-max 当前按限时五折计价，官方暂未公布结束时间"],
+    warnings: ["qwen3.7-max: limited-time 50% discount, end date not announced"],
   })
   expect(priceForModel("qwen3.6-plus", Date.now(), 256_000)).toEqual({
     cacheHitInput: 2,
@@ -286,7 +286,7 @@ test("按 Alibaba China Qwen 人民币价格统计并给出模型提示", () => 
     cacheMissInput: 8,
     output: 48,
     discounted: false,
-    warnings: ["qwen3.6-plus 价格高昂警告"],
+    warnings: ["qwen3.6-plus: high long-context rate (>256K)"],
   })
   expect(BALANCE_TRACKED_PROVIDERS.map((item) => item.id)).toEqual(["deepseek", "moonshotai-cn"])
 
@@ -334,10 +334,10 @@ test("按 Alibaba China Qwen 人民币价格统计并给出模型提示", () => 
 
   expect(summary.costCny).toBe(75.262008)
   expect(summary.models.map((item) => item.modelID)).toEqual(["qwen3.7-max", "qwen3.6-plus"])
-  expect(summary.models[0]?.warnings).toEqual(["qwen3.7-max 当前按限时五折计价，官方暂未公布结束时间"])
+  expect(summary.models[0]?.warnings).toEqual(["qwen3.7-max: limited-time 50% discount, end date not announced"])
   expect(summary.models[1]?.warnings).toEqual([
-    "qwen3.6-plus 价格高昂警告",
-    "多轮对话缓存命中为 0，请注意价格",
+    "qwen3.6-plus: high long-context rate (>256K)",
+    "No cache hits in a multi-turn chat - check pricing",
   ])
 })
 
@@ -365,7 +365,7 @@ test("按 MiniMax M3 阶梯和永久五折人民币价格统计", () => {
     cacheMissInput: 8.4,
     output: 33.6,
     discounted: false,
-    warnings: ["minimax-m3 512K 到 1M 价格高昂警告"],
+    warnings: ["minimax-m3: high rate for 512K-1M context"],
   })
   expect(BALANCE_TRACKED_PROVIDERS.map((item) => item.id)).toEqual(["deepseek", "moonshotai-cn"])
 
@@ -480,7 +480,7 @@ test("Grok Build 汇率未就绪时先给出提示", () => {
   ])
 
   expect(summary.costCny).toBe(0)
-  expect(summary.models[0]?.warnings).toEqual(["正在获取美元兑人民币汇率，成功后自动换算人民币价格"])
+  expect(summary.models[0]?.warnings).toEqual(["Fetching USD/CNY rate; prices will be converted to CNY when loaded"])
 })
 
 test("按 OpenRouter Qwen3.5 和 Qwen3.6 美元价格转换人民币统计", () => {
@@ -635,7 +635,7 @@ test("OpenRouter Qwen 汇率未就绪时先给出提示", () => {
   ])
 
   expect(summary.costCny).toBe(0)
-  expect(summary.models[0]?.warnings).toEqual(["正在获取美元兑人民币汇率，成功后自动换算人民币价格"])
+  expect(summary.models[0]?.warnings).toEqual(["Fetching USD/CNY rate; prices will be converted to CNY when loaded"])
 })
 
 test("按 Anthropic Claude 美元价格转换人民币统计", () => {
@@ -838,7 +838,7 @@ test("Gemini 3.5 Flash 汇率未就绪时先给出提示", () => {
   ])
 
   expect(summary.costCny).toBe(0)
-  expect(summary.models[0]?.warnings).toEqual(["正在获取美元兑人民币汇率，成功后自动换算人民币价格"])
+  expect(summary.models[0]?.warnings).toEqual(["Fetching USD/CNY rate; prices will be converted to CNY when loaded"])
 })
 
 test("按 OpenAI API 美元价格转换人民币统计并处理长上下文", () => {
@@ -1211,5 +1211,5 @@ test("OpenCode Zen 汇率未就绪时先给出提示", () => {
   ])
 
   expect(summary.costCny).toBe(0)
-  expect(summary.models[0]?.warnings).toEqual(["正在获取美元兑人民币汇率，成功后自动换算人民币价格"])
+  expect(summary.models[0]?.warnings).toEqual(["Fetching USD/CNY rate; prices will be converted to CNY when loaded"])
 })

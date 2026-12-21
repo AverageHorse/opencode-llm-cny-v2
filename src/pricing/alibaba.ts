@@ -6,7 +6,7 @@ export const qwen37MaxDiscountPrice: Price = {
   cacheMissInput: 6,
   output: 18,
   discounted: true,
-  warnings: ["qwen3.7-max 当前按限时五折计价，官方暂未公布结束时间"],
+  warnings: ["qwen3.7-max: limited-time 50% discount, end date not announced"],
 }
 
 export const qwen36PlusShortContextPrice: Price = {
