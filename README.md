@@ -16,7 +16,7 @@
 Склонируйте репозиторий в каталог плагинов OpenCode:
 
 ```bash
-git clone <URL-репозитория> ~/.config/opencode/plugins/llm-cny
+git clone opencode-llm-cny-v2 ~/.config/opencode/plugins/llm-cny
 ```
 
 Плагин обнаруживается автоматически при запуске терминального TUI (`opencode`). Требуется OpenCode V2 (проверено на CLI 2.6.6 и типах `@opencode/plugin` 2.5.1 / 2.6.6). Перезапуск сервиса не нужен.
