@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "name": "opencode-llm-cny-v2",
+  "version": "2.0.0",
+  "description": "OpenCode V2 TUI sidebar plugin: LLM costs in CNY, DeepSeek/moonshot China balances, Codex limits and GitHub Copilot quotas.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "opencode-tui",
+    "llm-cny",
+    "cny",
+    "billing",
+    "deepseek",
+    "kimi",
+    "moonshot",
+    "codex",
+    "copilot"
+  ],
+  "exports": {
+    "./tui": "./src/tui.tsx"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@opencode/plugin": ">=2.5.0",
+    "@opentui/core": ">=0.9.0",
+    "@opentui/solid": ">=0.9.0",
+    "solid-js": ">=1.9.0"
+  },
+  "peerDependenciesMeta": {
+    "@opencode/plugin": {
+      "optional": true
+    },
+    "@opentui/core": {
+      "optional": true
+    },
+    "@opentui/solid": {
+      "optional": true
+    },
+    "solid-js": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@opencode/client": "2.6.6",
+    "@opencode/plugin": "2.6.6",
+    "@opencode/theme": "2.6.6",
+    "@opentui/core": "0.9.18",
+    "@opentui/solid": "0.9.18",
+    "@types/bun": "^1.5.0",
+    "solid-js": "1.9.17",
+    "typescript": "^5.9.3"
+  }
+}
