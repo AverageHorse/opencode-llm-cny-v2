@@ -1,5 +1,11 @@
 # opencode-llm-cny-v2
 
+## English summary
+
+Unofficial OpenCode V2 TUI port of [`llm-cny`](https://www.npmjs.com/package/llm-cny) (upstream: [ahasasjeb/opencode-tui-deepseek-cny](https://github.com/ahasasjeb/opencode-tui-deepseek-cny), MIT). It adds a sidebar panel with per-session CNY cost estimates, DeepSeek and moonshot China balances, Codex limits and GitHub Copilot quotas. Clone it into `~/.config/opencode/plugins/llm-cny` to load it in the terminal TUI.
+
+## Описание
+
 Неофициальный порт плагина [`llm-cny`](https://www.npmjs.com/package/llm-cny) для терминального TUI **OpenCode V2**. Исходная версия для V1: [ahasasjeb/opencode-tui-deepseek-cny](https://github.com/ahasasjeb/opencode-tui-deepseek-cny) (MIT).
 
 Панель в правом сайдбаре TUI показывает стоимость текущей сессии в юанях, баланс провайдеров и лимиты подписок.
@@ -80,7 +86,3 @@ bun run typecheck
 ## Лицензия
 
 MIT. Основано на проекте [ahasasjeb/opencode-tui-deepseek-cny](https://github.com/ahasasjeb/opencode-tui-deepseek-cny); текст лицензии сохранён в `LICENSE`.
-
-## English summary
-
-Unofficial OpenCode V2 TUI port of [`llm-cny`](https://www.npmjs.com/package/llm-cny) (upstream: [ahasasjeb/opencode-tui-deepseek-cny](https://github.com/ahasasjeb/opencode-tui-deepseek-cny), MIT). It adds a sidebar panel with per-session CNY cost estimates, DeepSeek and moonshot China balances, Codex limits and GitHub Copilot quotas. Clone it into `~/.config/opencode/plugins/llm-cny` to load it in the terminal TUI.
