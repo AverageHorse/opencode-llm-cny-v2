@@ -1,8 +1,8 @@
 # opencode-llm-cny-v2
 
-Unofficial port of the [`llm-cny`](https://www.npmjs.com/package/llm-cny) plugin for the **OpenCode V2** terminal TUI. The original V1 version: [ahasasjeb/opencode-tui-deepseek-cny](https://github.com/ahasasjeb/opencode-tui-deepseek-cny) (MIT).
+[Русский](README.md) | **English**
 
-Russian original: [README.md](README.md).
+Unofficial port of the [`llm-cny`](https://www.npmjs.com/package/llm-cny) plugin for the **OpenCode V2** terminal TUI. The original V1 version: [ahasasjeb/opencode-tui-deepseek-cny](https://github.com/ahasasjeb/opencode-tui-deepseek-cny) (MIT).
 
 The panel in the TUI right sidebar shows the current session cost in yuan, provider balances, and subscription limits.
 
